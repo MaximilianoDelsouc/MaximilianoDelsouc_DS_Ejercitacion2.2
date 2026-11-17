@@ -43,9 +43,10 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 1
          */
+        separadorEjercicios(1);
         // Módulo de préstamos
         ConfiguracionBiblioteca config1 = ConfiguracionBiblioteca.getInstance();
-
+        
         System.out.println("Módulo de préstamos");
         System.out.println(config1.getNombreBiblioteca());
         System.out.println(config1.getMaximoLibrosPorSocio());
@@ -56,7 +57,7 @@ public class DS_Ejercitacion2_2 {
         // Módulo de consultas
         ConfiguracionBiblioteca config2 = ConfiguracionBiblioteca.getInstance();
 
-        System.out.println("\nMódulo de consultas");
+        System.out.println("Módulo de consultas");
         System.out.println(config2.getNombreBiblioteca());
         System.out.println(config2.getMaximoLibrosPorSocio());
         System.out.println(config2.getPlazoDevolucion());
@@ -74,6 +75,7 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 2
          */
+        separadorEjercicios(2);
         // Creamos los módulos
         ModuloPrestamos prestamos2 = new ModuloPrestamos();
         ModuloDevoluciones devoluciones2 = new ModuloDevoluciones();
@@ -88,7 +90,7 @@ public class DS_Ejercitacion2_2 {
         RegistroActividades registro = RegistroActividades.getInstance();
 
         // Consultamos el historial completo
-        System.out.println("\nHISTORIAL COMPLETO");
+        System.out.println("HISTORIAL COMPLETO");
 
         for (Evento evento : registro.getHistorial()) {
             System.out.println(evento);
@@ -128,6 +130,7 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 03
          */
+        separadorEjercicios(3);
         // Creamos ambas pantallas
         PantallaPersonal personal = new PantallaPersonal();
         PantallaConsulta consulta = new PantallaConsulta();
@@ -140,9 +143,8 @@ public class DS_Ejercitacion2_2 {
                 5
         );
 
-        // La pantalla de consulta busca el libro
-        System.out.println("----");
-        System.out.println("\nBÚSQUEDA POR TÍTULO");
+        // La pantalla de consulta busca el libro        
+        System.out.println("BÚSQUEDA POR TÍTULO");
 
         consulta.buscarPorTitulo("Clean Code");
 
@@ -167,14 +169,14 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 04
          */
+        separadorEjercicios(4);
         Mostrador mostrador1 = new Mostrador();
         Mostrador mostrador2 = new Mostrador();
 
-        // Comprobamos que ambos mostradores utilizan el mismo administrador.
-        System.out.println("\n----");
+        // Comprobamos que ambos mostradores utilizan el mismo administrador.        
         System.out.println("¿Comparten el administrador? " + (AdministradorPrestamos.getInstance() == AdministradorPrestamos.getInstance()));
 
-        System.out.println("\n--- PRIMER MOSTRADOR ---");
+        System.out.println("--- PRIMER MOSTRADOR ---");
 
         boolean prestamo1 = mostrador1.prestarEjemplar("LIBRO-001", "SOCIO-01");
 
@@ -229,6 +231,7 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 05
          */
+        separadorEjercicios(5);
         final int CANTIDAD_SOCIOS = 30;
 
         GestorReservas gestor
@@ -282,8 +285,7 @@ public class DS_Ejercitacion2_2 {
         // Esperamos a que los 30 hilos estén preparados
         try {
             preparados.await();
-
-            System.out.println("\n----");
+            
             System.out.println("Iniciando solicitudes...\n");
 
             // Liberamos todos los hilos
@@ -367,15 +369,15 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 06
          */
-        // Todavía no se solicitó la instancia.
-        System.out.println("\n----");
+        separadorEjercicios(6);
+        // Todavía no se solicitó la instancia.        
         System.out.println("Instancias creadas: " + ConfiguracionHospital.getCantidadInstancias());
 
         // Se crean los módulos.
         ModuloRecepcion recepcion = new ModuloRecepcion();
         ModuloConsultorios consultorios = new ModuloConsultorios();
 
-        System.out.println("\n--- VERIFICACIÓN DEL SINGLETON ---");
+        System.out.println("--- VERIFICACIÓN DEL SINGLETON ---");
 
         System.out.println("Instancias creadas: " + ConfiguracionHospital.getCantidadInstancias());
 
@@ -412,11 +414,12 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 07
          */
+        separadorEjercicios(7);
+        
         Terminal terminal1 = new Terminal("Terminal 1");
         Terminal terminal2 = new Terminal("Terminal 2");
         Terminal terminal3 = new Terminal("Terminal 3");
-
-        System.out.println("\n----");
+        
         System.out.println("--- SOLICITUDES DE NÚMEROS ---");
 
         for (int i = 1; i <= 20; i++) {
@@ -459,11 +462,12 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 08
          */
+        separadorEjercicios(8);
+        
         Sector deposito = new Sector("Depósito");
         Sector consultorios2 = new Sector("Consultorios");
         Sector laboratorio = new Sector("Laboratorio");
-
-        System.out.println("\n----");
+        
         System.out.println("--- REGISTRO DE ENTRADAS ---");
 
         // El stock inicial también se registra como una entrada.
@@ -539,6 +543,7 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 09
          */
+        separadorEjercicios(9);
 
         final int CANTIDAD_HILOS = 10;
         final int DOCUMENTOS_POR_HILO = 3;
@@ -559,7 +564,7 @@ public class DS_Ejercitacion2_2 {
             "Facturación",
             "Archivo"
         };
-
+        
         System.out.println("--- ENVÍO DE DOCUMENTOS ---");
 
         for (int i = 1; i <= CANTIDAD_HILOS; i++) {
@@ -672,6 +677,8 @@ public class DS_Ejercitacion2_2 {
         /**
          * EJERCICIO 10
          */
+        separadorEjercicios(10);
+        
         final int CANTIDAD_HILOS_2 = 20;
 
         final String PROFESIONAL = "Dr. Martinez";
@@ -695,8 +702,7 @@ public class DS_Ejercitacion2_2 {
                         LocalTime.of(11, 0)
                 )
         );
-
-        System.out.println("\n----");
+        
         System.out.println("--- AGENDA INICIAL ---");
 
         recepcionHospital.mostrarAgenda(PROFESIONAL, FECHA);
@@ -852,5 +858,9 @@ public class DS_Ejercitacion2_2 {
         System.out.println("\n--- AGENDA FINAL ---");
 
         recepcionHospital.mostrarAgenda(PROFESIONAL, FECHA);
+    }
+
+    private static void separadorEjercicios(int numero) {
+        System.out.println("\n\n>>>> Ejercicio " + numero + " <<<<\n");
     }
 }
